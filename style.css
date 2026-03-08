@@ -1,0 +1,597 @@
+/* ── RESET ───────────────────────── */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  line-height:1.6;
+  color:#333;
+  background:linear-gradient(120deg,#f5f7fb,#e6ecff,#f0f4f8);
+  padding-top:70px;
+}
+
+/* ── NAVBAR ───────────────────────── */
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:70px;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  z-index:1000;
+  transition:0.3s;
+}
+
+.navbar.scrolled{
+  background:#1a1a2e;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.navbar__logo{
+  color:#fff;
+  font-weight:bold;
+  font-size:20px;
+}
+
+.logo-icon{
+  color:#6c63ff;
+}
+
+.navbar__links{
+  display:flex;
+  list-style:none;
+  gap:30px;
+}
+
+.navbar__links a{
+  color:#ccc;
+  transition:0.3s;
+}
+
+.navbar__links a:hover{
+  color:#fff;
+}
+
+/* BUTTON */
+.btn-primary{
+  background:#6c63ff;
+  color:#fff;
+  padding:10px 22px;
+  border-radius:6px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+.btn-primary:hover{
+  background:#5148e5;
+}
+
+.btn-outline{
+  border:2px solid #6c63ff;
+  color:#6c63ff;
+  padding:10px 22px;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+.btn-outline:hover{
+  background:#6c63ff;
+  color:#fff;
+}
+
+/* ── HERO ───────────────────────── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  background:linear-gradient(135deg,#6a85b6,#bac8e0);
+}
+
+.hero__content{
+  max-width:700px;
+}
+
+.hero__badge{
+  display:inline-block;
+  background:#6c63ff33;
+  color:#a29bfe;
+  padding:5px 15px;
+  border-radius:50px;
+  margin-bottom:20px;
+}
+
+.hero__title{
+  font-size:50px;
+  color:#fff;
+  margin-bottom:15px;
+}
+
+.highlight{
+  color:#5753a7;
+}
+
+.hero-desc{
+  max-width:600px;
+  margin:20px auto;
+  line-height:1.6;
+  font-size:16px;
+  opacity:0.9;
+}
+
+.hero__actions{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.hero h1 span{
+  background: linear-gradient(90deg,#6c63ff,#8a7dff,#456078);
+  -webkit-background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.hero{
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ── CONTAINER ───────────────────────── */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.about{
+  padding:80px 0;
+  background:linear-gradient(135deg,#fdfbfb,#ebedee);
+}
+
+.about-wrapper{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+
+.profile-img{
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:50%;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* HOBBY */
+.hobby-list li{
+  background:linear-gradient(135deg,#ffffff,#f1f4ff);
+  padding:10px 15px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:15px;
+  box-shadow:0 5px 10px rgba(0,0,0,0.05);
+}
+
+.hobby-list{
+  list-style:none;
+  padding:0;
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.hobby-list li{
+  background:#f5f7fb;
+  padding:10px 15px;
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:15px;
+}
+
+.hobby-icon{
+  font-size:18px;
+}
+
+/* ── SKILLS ───────────────────────── */
+.skills-section{
+  padding:80px 0;
+  background:#f0f4f8;
+}
+
+.skills-title{
+  text-align:center;
+  font-size:32px;
+}
+
+.skills-subtitle{
+  text-align:center;
+  color:#777;
+  margin-bottom:40px;
+}
+
+.skills-wrapper{
+  display:flex;
+  gap:40px;
+}
+
+.skills-column{
+  flex:1;
+}
+
+.skill{
+  margin-bottom:25px;
+}
+
+.skill-info{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+
+.skill-bar{
+  width:100%;
+  height:8px;
+  background:#ddd;
+  border-radius:20px;
+}
+
+.skill-progress{
+  height:8px;
+  background:#6c63ff;
+  border-radius:20px;
+  width:0;
+  animation: skillMove 2s ease forwards;
+}
+
+@keyframes skillMove{
+  from{
+    width:0;
+  }
+}
+
+.html{width:90%;}
+.css{width:80%;}
+.js{width:50%;}
+.php{width:40%;}
+.wordpress{width:98%;}
+.photoshop{width:40%;}
+
+/* ── PORTFOLIO ───────────────────────── */
+.portfolio{
+  padding:80px 0;
+  background:#f5f7fb;
+}
+
+.section-title{
+  text-align:center;
+  font-size:32px;
+}
+
+.section-subtitle{
+  text-align:center;
+  margin-bottom:50px;
+  color:#777;
+}
+
+.portfolio__grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.portfolio-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  transition:0.3s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.portfolio-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+.portfolio-card img{
+  width:100%;
+}
+
+.portfolio-card__content{
+  padding:20px;
+}
+
+/* ── CONTACT ───────────────────────── */
+.contact{
+  padding:80px 0;
+  text-align:center;
+  background:linear-gradient(135deg,#f5f7fb,#e6ecff);
+}
+
+.contact-buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+/* ── FOOTER ───────────────────────── */
+.footer{
+  background:#222831;
+  padding:30px 0;
+  text-align:center;
+  color:#eeeeee;
+}
+
+.footer__brand{
+  color:#fff;
+  font-weight:bold;
+}
+
+/* ── RESPONSIVE ───────────────────────── */
+
+@media(max-width:900px){
+
+  .portfolio__grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .skills-wrapper{
+    flex-direction:column;
+  }
+
+}
+
+@media(max-width:600px){
+
+  .navbar__links{
+    display:none;
+  }
+
+  .portfolio__grid{
+    grid-template-columns:1fr;
+  }
+
+  .hero__title{
+    font-size:35px;
+  }
+
+}
+
+/* ANIMATION SCROLL */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 0.8s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* PORTFOLIO OVERLAY */
+.portfolio-card{
+  position:relative;
+  overflow:hidden;
+}
+
+.portfolio-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  opacity:0;
+  transition:0.3s;
+  padding:20px;
+}
+
+.portfolio-card:hover .portfolio-overlay{
+  opacity:1;
+}
+
+
+.navbar__links a{
+  text-decoration:none;
+  color:#ccc;
+  padding-bottom:4px;
+}
+
+.navbar__links a:hover{
+  color:#fff;
+}
+
+.navbar__links a:focus{
+  border-bottom:2px solid #16a085; 
+  color:#fff;
+}
+
+
+a,
+a:hover,
+a:focus,
+a:active{
+  text-decoration: none;
+}
+
+@media (max-width:768px){
+
+  .about-wrapper{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img{
+    width:150px;
+    height:150px;
+    margin-bottom:20px;
+  }
+
+  .about-info{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+}
+
+/* ───── IMPROVE ABOUT SECTION ───── */
+
+.about{
+  padding:90px 0;
+}
+
+.about-wrapper{
+  display:flex;
+  gap:50px;
+  align-items:center;
+}
+
+.about-content h3{
+  margin-bottom:15px;
+  color:#333;
+}
+
+.about-desc{
+  margin-bottom:20px;
+  color:#555;
+  line-height:1.7;
+}
+
+.about-info{
+  display:flex;
+  gap:40px;
+  margin-top:20px;
+}
+.about-image img{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:12px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  transition:0.4s;
+}
+
+.about-image img:hover{
+  transform:scale(1.05) rotate(1deg);
+}
+
+/* ───── HOBBY STYLE ───── */
+
+.hobby-list{
+  list-style:none;
+  margin:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.hobby-list li{
+  background:#ffffff;
+  padding:15px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.08);
+  transition:0.3s;
+}
+
+.hobby-list li:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.hobby-icon{
+  font-size:20px;
+}
+
+/* ───── PORTFOLIO HOVER EFFECT ───── */
+
+.portfolio-card{
+  background:#fff;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.4s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.portfolio-card:hover{
+  transform:translateY(-10px) scale(1.02);
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* ───── BUTTON EFFECT ───── */
+
+.btn-primary,
+.btn-outline{
+  transition:0.3s;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-outline:hover{
+  transform:translateY(-2px);
+}
+
+/* ───── RESPONSIVE MOBILE ───── */
+
+@media(max-width:768px){
+
+  .about-wrapper{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .about-info{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .hobby-list{
+    grid-template-columns:1fr;
+  }
+
+  .portfolio__grid{
+    grid-template-columns:1fr;
+  }
+
+}
